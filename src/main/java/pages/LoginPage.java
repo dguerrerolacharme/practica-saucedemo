@@ -10,6 +10,7 @@ public class LoginPage {
     private By username = By.id("user-name");
     private By password = By.id("password");
     private By loginButton = By.id("login-button");
+    private By errorMessage = By.cssSelector("h3[data-test='error']");
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
@@ -31,5 +32,13 @@ public class LoginPage {
         enterUsername(user);
         enterPassword(pass);
         clickLogin();
+    }
+
+    public boolean isErrorVisible(){
+        return driver.findElement(errorMessage).isDisplayed();
+    }
+
+    public String getErrorMessage(){
+        return driver.findElement(errorMessage).getText();
     }
 }
